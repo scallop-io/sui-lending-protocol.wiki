@@ -6,3 +6,5 @@ Exploits rounding errors when the total supply is zero by repeatedly minting and
 Possible solution:
 
 When creating a new pool, ensure that one team member mints the sCoin first and then sends it to a dead address.
+
+### 2. Interest truncation occurs due to precision loss when the interest rate drops below a certain level. In such cases, the accrued interest may be truncated over a short period. (WIP)
