@@ -7,4 +7,6 @@ Possible solution:
 
 When creating a new pool, ensure that one team member mints the sCoin first and then sends it to a dead address.
 
-### 2. Interest truncation occurs due to precision loss when the interest rate drops below a certain level. In such cases, the accrued interest may be truncated over a short period. (WIP)
+### 2. Interest truncation occurs due to precision loss when the interest rate drops below a certain level. In such cases, the accrued interest may be truncated over a short period.
+
+Solution: Increase the precision or round it up. (WIP: https://github.com/scallop-io/sui-lending-protocol/tree/18f7dbf8b339bfdff4e60a74800eb150c937f9cd)
