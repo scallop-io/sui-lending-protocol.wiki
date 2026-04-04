@@ -13,3 +13,10 @@ Description:
 Interest truncation occurs due to precision loss when the interest rate drops below a certain level. In such cases, the accrued interest may be truncated over a short period.
 
 Solution: Increase the precision or round it up. (WIP: https://github.com/scallop-io/sui-lending-protocol/tree/18f7dbf8b339bfdff4e60a74800eb150c937f9cd)
+
+### 3. Liquidation throws an error when the lending pool does not exist
+
+Description:
+The admin is expected to initialize the lending pool before creating the collateral pool. This is the standard operating procedure (SOP) followed by the team. As a result, this issue is not triggered in practice, since a lending pool always exists for any asset used as collateral. Additionally, this issue is already being addressed in a work-in-progress (WIP) update.
+
+However, if the admin fails to initialize the lending pool, the liquidation process for that collateral pool will throw an error, as the corresponding lending pool does not exist.
