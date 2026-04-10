@@ -20,3 +20,10 @@ Description:
 The admin is expected to initialize the lending pool before creating the collateral pool. This is the standard operating procedure (SOP) followed by the team. As a result, this issue is not triggered in practice, since a lending pool always exists for any asset used as collateral. Additionally, this issue is already being addressed in a work-in-progress (WIP) update.
 
 However, if the admin fails to initialize the lending pool, the liquidation process for that collateral pool will throw an error, as the corresponding lending pool does not exist.
+
+### 4. Pools Without Oracle Support
+
+In some cases, certain collateral or lending pools may exist without a price oracle registered in XOracle. These are typically pre-release or deprecated pools. Such pools usually have a 0 cap (no deposits allowed) or are no longer actively used.
+
+Impact:
+When performing actions such as borrowing, liquidation, or collateral withdrawal, if an obligation contains collateral or debt assets without a registered XOracle price, the transaction will fail. This is because these operations depend on valid oracle pricing.
